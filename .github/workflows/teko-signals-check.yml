@@ -1,0 +1,21 @@
+name: Teko Signals Bot Check
+
+on:
+  push:
+    paths:
+      - "telegram_signals/**"
+      - ".github/workflows/teko-signals-check.yml"
+  workflow_dispatch:
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile bot
+        run: python -m py_compile telegram_signals/bot.py
+      - name: Check dependencies file
+        run: test -s telegram_signals/requirements.txt
